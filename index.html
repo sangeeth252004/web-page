@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Awareness & Support</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            color: #222;
+        }
+        .banner {
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .banner h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 24px;
+        }
+        .message {
+            font-size: 1.2rem;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        input, textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        button {
+            background: #e53935;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #b71c1c;
+        }
+        @media (max-width: 700px) {
+            .container {
+                margin: 16px;
+                padding: 16px;
+            }
+            .banner h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <h1>Cancer Awareness & Support</h1>
+    </div>
+    <div class="container">
+        <div class="message">
+            Together, we can make a difference. Learn, support, and spread hope for those affected by cancer.
+        </div>
+        <div class="quote-section" style="margin-bottom: 24px;">
+            <strong>Inspiring Quote:</strong>
+            <div id="quote" style="margin: 10px 0; font-style: italic; color: #555;">Loading...</div>
+            <button type="button" id="new-quote" style="background:#43a047; margin-top: 4px;">New Quote</button>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Thank you for reaching out!'); this.reset();">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+    <script>
+    const localQuotes = [
+        { content: 'You never know how strong you are until being strong is your only choice.', author: 'Bob Marley' },
+        { content: 'Hope is stronger than fear.', author: 'Unknown' },
+        { content: 'Once you choose hope, anything’s possible.', author: 'Christopher Reeve' },
+        { content: 'Strength grows in the moments when you think you can’t go on but you keep going anyway.', author: 'Unknown' },
+        { content: 'The human spirit is stronger than anything that can happen to it.', author: 'C.C. Scott' },
+        { content: 'Every day may not be good, but there is something good in every day.', author: 'Alice Morse Earle' },
+        { content: 'You beat cancer by how you live, why you live, and in the manner in which you live.', author: 'Stuart Scott' }
+    ];
+
+    function showLocalQuote() {
+        const quoteDiv = document.getElementById('quote');
+        const q = localQuotes[Math.floor(Math.random() * localQuotes.length)];
+        quoteDiv.textContent = `"${q.content}" — ${q.author}`;
+    }
+
+    async function fetchQuote() {
+        const quoteDiv = document.getElementById('quote');
+        quoteDiv.textContent = 'Loading...';
+        try {
+            const res = await fetch('https://api.quotable.io/random');
+            if (!res.ok) throw new Error('Network error');
+            const data = await res.json();
+            quoteDiv.textContent = `"${data.content}" — ${data.author}`;
+        } catch (e) {
+            showLocalQuote();
+        }
+    }
+    document.getElementById('new-quote').onclick = fetchQuote;
+    fetchQuote();
+    </script>
+</body>
+</html>
